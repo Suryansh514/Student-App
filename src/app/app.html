@@ -1,0 +1,13 @@
+<app-header></app-header>
+
+<mat-tab-group mat-stretch-tabs [style]="{ textAlign: 'center' }">
+  <mat-tab label="Students - Local Data">
+    <app-local-http></app-local-http>
+  </mat-tab>
+
+  <mat-tab label="Star Wars - Remote Data">
+    <app-remote-http></app-remote-http>
+  </mat-tab>
+</mat-tab-group>
+
+<router-outlet />

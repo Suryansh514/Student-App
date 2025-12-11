@@ -1,0 +1,48 @@
+<hr />
+<mat-grid-list cols="3" rowHeight="40px">
+  <mat-grid-tile colspan="1" rowspan="2"
+    ><h3>Star Wars - Remote JSON</h3></mat-grid-tile
+  >
+  <mat-grid-tile colspan="2" rowspan="2">
+    <mat-form-field [ngStyle]="{ width: '70%' }">
+      <mat-label> Select a Star Wars Movie for Details</mat-label>
+      <mat-select
+        [(ngModel)]="selectedOption"
+        (selectionChange)="onSelectChange()"
+      >
+        <mat-option [disabled]="true">Pick A Movie...</mat-option>
+        <mat-option [value]="1">Episode IV: A New Hope (1977)</mat-option>
+        <mat-option [value]="2"
+          >Episode V: The Empire Strikes Back (1980)</mat-option
+        >
+        <mat-option [value]="3"
+          >Episode VI: Return of the Jedi (1983)</mat-option
+        >
+        <mat-option [value]="4"
+          >Episode I: The Phantom Menace (1999)</mat-option
+        >
+        <mat-option [value]="5"
+          >Episode II: Attack of the Clones (2002)</mat-option
+        >
+        <mat-option [value]="6"
+          >Episode III: Revenge of the Sith (2005)</mat-option
+        >
+      </mat-select>
+    </mat-form-field>
+  </mat-grid-tile>
+  <mat-grid-tile colspan="3">
+    <h4>
+      Movie Title:
+      <span [ngStyle]="{ fontSize: '1.25em', color: 'navy' }">{{
+        swtitle()
+      }}</span>
+    </h4>
+  </mat-grid-tile>
+  <mat-grid-tile><strong>Director</strong>: {{ swdirector() }}</mat-grid-tile>
+  <mat-grid-tile><strong>Producer</strong>: {{ swproducer() }}</mat-grid-tile>
+  <mat-grid-tile><strong>Released</strong>: {{ swrelease() }}</mat-grid-tile>
+
+  <mat-grid-tile colspan="3" rowspan="3">
+    {{ swcrawl() }}
+  </mat-grid-tile>
+</mat-grid-list>
